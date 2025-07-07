@@ -37,7 +37,7 @@ namespace API.Controllers
 
             return parametersMeasure;
         }
-        // GET: api/ParametersMeasures/lv
+        // GET: api/ParametersMeasures/цфlv
         [HttpGet("lv")]
         public async Task<ActionResult<List<ParametersMeasure>>> GetParametersMeasure()
         {
@@ -54,7 +54,7 @@ namespace API.Controllers
                 return NotFound();
             }
 
-            return parametersMeasureList;
+             return parametersMeasureList;
         }
         // GET: api/ParametersMeasures/lv
         [HttpGet("l")]
@@ -76,6 +76,21 @@ namespace API.Controllers
             return parametersMeasureList;
         }
         // GET: api/ParametersMeasures/{}
+        //[HttpGet("{a}d{b}p{par}")]
+        //public async Task<ActionResult<IEnumerable<ParametersMeasure>>> GetParametersMeasureDate(DateTime a, DateTime b, string par)
+        //{
+        //    switch (par)
+        //    {
+        //        case "Voltage":
+        //        var BlockId = await _context.ParametersMeasure
+        //        .AsNoTracking()
+        //        .Where(x => x.Time.Value > a && x.Time.Value < b)
+        //        .ToListAsync();
+        //        return BlockId;
+        //    }
+            
+        //}
+
         [HttpGet("{a}d{b}")]
         public async Task<ActionResult<IEnumerable<ParametersMeasure>>> GetParametersMeasureDate(DateTime a, DateTime b)
         {
