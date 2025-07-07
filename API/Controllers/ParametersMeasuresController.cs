@@ -94,9 +94,9 @@ namespace API.Controllers
             ParametersMeasure obj = await _context.ParametersMeasure
                 .AsNoTracking()
                 .FirstOrDefaultAsync(x=> 
-                                      x.Time.Value.Hour ==  time.Hour
-                                      && x.Time.Value.Minute == time.Minute
-                                      && x.Time.Value.Second == time.Second);
+                x.Time.Value.Hour ==  time.Hour
+                && x.Time.Value.Minute == time.Minute
+                && x.Time.Value.Second == time.Second);
             //if (time != obj.Time)
             //{
             //    return BadRequest();
