@@ -9,7 +9,7 @@ using API.Configurations;
 using API.Models;
 
 namespace API.Controller
-    //3->1 5->2
+//3->1 5->2
 {
     [Route("api/[controller]")]
     [ApiController]
