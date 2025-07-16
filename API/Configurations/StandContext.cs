@@ -10,18 +10,18 @@ public partial class StandContext : DbContext
     public StandContext()
     {
     }
-
     public StandContext(DbContextOptions<StandContext> options)
         : base(options)
     {
     }
-
+    public virtual DbSet<Instructions> Instructions { get; set; }
+    public virtual DbSet<InstructionStep> InstructionSteps { get; set; }
     public virtual DbSet<MicrogridParametersChangeable> MicrogridParametersChangeables { get; set; }
 
     public virtual DbSet<MicrogridParametersMeasure> MicrogridParametersMeasures { get; set; }
 
     public virtual DbSet<MicrogridParametersMeasureChangeable> MicrogridParametersMeasureChangeables { get; set; }
-
+    public virtual DbSet<ParametersChange> ParametersChanges { get; set; }
     public virtual DbSet<ParametersChangeable> ParametersChangeables { get; set; }
 
     public virtual DbSet<ParametersMeasure> ParametersMeasure { get; set; }
@@ -29,7 +29,8 @@ public partial class StandContext : DbContext
     public virtual DbSet<ParametersMeasureChangeable> ParametersMeasureChangeables { get; set; }
 
     public virtual DbSet<StandPart> StandParts { get; set; }
-    public virtual DbSet<Instructions> Instructions { get; set; }
+    public virtual DbSet<StateChange> StateChanges { get; set; }
+   
 
     //    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
     //#warning To protect potentially sensitive information in your connection string, you should move it out of source code. You can avoid scaffolding the connection string by using the Name= syntax to read it from configuration - see https://go.microsoft.com/fwlink/?linkid=2131148. For more guidance on storing connection strings, see https://go.microsoft.com/fwlink/?LinkId=723263.
@@ -45,6 +46,17 @@ public partial class StandContext : DbContext
 
             entity.Property(e => e.InstructionID).HasColumnName("InstructionID");
             
+        });
+        modelBuilder.Entity<InstructionStep>(entity =>
+        {
+            entity.HasKey(e => e.InstructionID);
+
+            entity.ToTable("InstructionStep");
+
+            entity.Property(e => e.StepID).HasColumnName("StepID");
+            entity.Property(e => e.InstructionID).HasColumnName("INstructionID");
+
+            //entity.HasOne(d => d.Instructions).WithMany(p => p.InstructionSteps).HasForeignKey(d => d.StandId);
         });
         modelBuilder.Entity<MicrogridParametersChangeable>(entity =>
         {

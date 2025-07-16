@@ -10,6 +10,6 @@ namespace API.Models
         public string? Name { get; set; }
         public DateTime? DateCreation { get; set; }
         public string State { get; set; }
+        public virtual InstructionStep InstructionSteps { get; set; }
     }
-
 }
