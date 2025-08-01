@@ -5,7 +5,7 @@ namespace API.Models;
 
 public partial class ParametersChangeable
 {
-    public int? Id { get; set; }
+    public int Id { get; set; }
 
     public int? BlockId { get; set; }
 
@@ -17,9 +17,7 @@ public partial class ParametersChangeable
 
     public double? ActiveResistace { get; set; }
 
-    public double? MicrogridFrequency { get; set; }
-
     public string? Time { get; set; }
 
-   public virtual MicrogridParametersChangeable? Block { get; set; }
+    public virtual MicrogridParametersChangeable? Block { get; set; }
 }

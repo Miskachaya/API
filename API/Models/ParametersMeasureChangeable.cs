@@ -5,7 +5,7 @@ namespace API.Models;
 
 public partial class ParametersMeasureChangeable
 {
-    public int? Id { get; set; }
+    public int Id { get; set; }
 
     public int? BlockId { get; set; }
 
@@ -29,5 +29,5 @@ public partial class ParametersMeasureChangeable
 
     public double? ActiveResistance { get; set; }
 
-    public DateTime? Time { get; set; }
+    public string? Time { get; set; }
 }

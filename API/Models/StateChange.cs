@@ -1,10 +1,18 @@
-﻿namespace API.Models
+﻿using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace API.Models;
+
+public partial class StateChange
 {
-    public partial class StateChange
-    {
-        public int ChangeID { get; set; }
-        public int StepID { get; set; }
-        public int Switch_L { get; set; }
-        public int Switch_R { get; set; }
-    }
+    public int ChangeId { get; set; }
+
+    public int StepId { get; set; }
+
+    public int SwitchL { get; set; }
+
+    public int SwitchR { get; set; }
+    //[JsonIgnore]
+    public virtual InstructionStep? Step { get; set; }
 }

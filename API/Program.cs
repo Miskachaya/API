@@ -4,6 +4,7 @@ using System;
 //using API.Controllers;
 using API.Configurations;
 using API.Controllers;
+using System.Text.Json.Serialization;
 
 namespace API
 {
@@ -20,7 +21,11 @@ namespace API
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
             builder.Services.AddDbContext<StandContext>(options =>options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
-
+            builder.Services.AddControllers()
+                .AddJsonOptions(options =>
+                {
+                    options.JsonSerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+                });
             var app = builder.Build();
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())

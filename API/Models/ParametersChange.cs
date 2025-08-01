@@ -1,10 +1,18 @@
-﻿namespace API.Models
+﻿using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace API.Models;
+
+public partial class ParametersChange
 {
-    public partial class ParametersChange
-    {
-        public int ChangeID { get; set; }
-        public int StepID { get; set; }
-        public string Parameter {  get; set; }
-        public double ParaneterValue { get; set; }
-    }
+    public int ChangeId { get; set; }
+
+    public int StepId { get; set; }
+
+    public string Parameter { get; set; } = null!;
+
+    public double ParameterValue { get; set; }
+    //[JsonIgnore]
+    public virtual InstructionStep? Step { get; set; }
 }

@@ -5,7 +5,7 @@ namespace API.Models;
 
 public partial class MicrogridParametersMeasureChangeable
 {
-    public int? BlockId { get; set; }
+    public int BlockId { get; set; }
 
     public string? BlockType { get; set; }
 

@@ -5,7 +5,7 @@ namespace API.Models;
 
 public partial class ParametersMeasure
 {
-    public int? Id { get; set; }
+    public int Id { get; set; }
 
     public int? BlockId { get; set; }
 
@@ -23,7 +23,7 @@ public partial class ParametersMeasure
 
     public double? MicrogridFrequency { get; set; }
 
-    public DateTime? Time { get; set; }
+    public DateTime Time { get; set; }
 
     public virtual MicrogridParametersMeasure? Block { get; set; }
 }

@@ -1,6 +1,17 @@
-@API_HostAddress = http://localhost:5237
+@API_HostAddress = https://localhost:7133
 
 GET {{API_HostAddress}}/weatherforecast/
 Accept: application/json
+
+###
+
+POST {{API_HostAddress}}/api/instructions
+Content-Type: application/json
+
+{
+  "name": "string",
+  "dateCreation": "2025-07-25T18:07:58.008Z",
+  "state": "string"
+}
 
 ###

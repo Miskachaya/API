@@ -1,15 +1,11 @@
 ﻿using System;
 using System.Collections.Generic;
-using API.Configurations;
-using Microsoft.AspNetCore.Http.HttpResults;
-using Microsoft.AspNetCore.OpenApi;
-using Microsoft.EntityFrameworkCore;
 
 namespace API.Models;
 
 public partial class MicrogridParametersChangeable
 {
-    public int? BlockId { get; set; }
+    public int BlockId { get; set; }
 
     public string? BlockType { get; set; }
 
@@ -19,4 +15,3 @@ public partial class MicrogridParametersChangeable
 
     public virtual StandPart? Stand { get; set; }
 }
-

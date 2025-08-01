@@ -21,14 +21,14 @@ namespace API.Controllers
         [HttpGet]
         public async Task<ActionResult<IEnumerable<ParametersMeasure>>> GetParametersMeasures()
         {
-            return await _context.ParametersMeasure.ToListAsync();
+            return await _context.ParametersMeasures.ToListAsync();
         }
 
         // GET: api/ParametersMeasures/5
         [HttpGet("{id}")]
         public async Task<ActionResult<ParametersMeasure>> GetParametersMeasure(int id)
         {
-            var parametersMeasure = await _context.ParametersMeasure.FindAsync(id);
+            var parametersMeasure = await _context.ParametersMeasures.FindAsync(id);
 
             if (parametersMeasure == null)
             {
@@ -42,7 +42,7 @@ namespace API.Controllers
         public async Task<ActionResult<List<ParametersMeasure>>> GetParametersMeasure()
         {
             List<ParametersMeasure> parametersMeasureList = new List<ParametersMeasure>();
-            var BlockId = _context.ParametersMeasure.
+            var BlockId = _context.ParametersMeasures.
                 AsNoTracking().
                 GroupBy(x => x.BlockId);
             foreach (var block in BlockId)
@@ -61,7 +61,7 @@ namespace API.Controllers
         public async Task<ActionResult<IEnumerable<ParametersMeasure>>> GetParametersMeajsure()
         {
             List<ParametersMeasure> parametersMeasureList = new List<ParametersMeasure>();
-            var BlockId = _context.ParametersMeasure.
+            var BlockId = _context.ParametersMeasures.
                 AsNoTracking().
                 GroupBy(x => x.BlockId);
             foreach (var block in BlockId)
@@ -94,9 +94,9 @@ namespace API.Controllers
         [HttpGet("{a}d{b}")]
         public async Task<ActionResult<IEnumerable<ParametersMeasure>>> GetParametersMeasureDate(DateTime a, DateTime b)
         {
-            var BlockId = await _context.ParametersMeasure
+            var BlockId = await _context.ParametersMeasures
                 .AsNoTracking()
-                .Where(x => x.Time.Value > a && x.Time.Value < b)
+                .Where(x => x.Time > a && x.Time < b)
                 .ToListAsync();
             return BlockId;
         }
@@ -106,12 +106,12 @@ namespace API.Controllers
         [HttpPut("{time}h{cur_val}")]
         public async Task<IActionResult> PutParametersMeasure(DateTime time,double cur_val)
         {
-            ParametersMeasure obj = await _context.ParametersMeasure
+            ParametersMeasure obj = await _context.ParametersMeasures
                 .AsNoTracking()
                 .FirstOrDefaultAsync(x=> 
-                                      x.Time.Value.Hour ==  time.Hour
-                                      && x.Time.Value.Minute == time.Minute
-                                      && x.Time.Value.Second == time.Second);
+                x.Time.Hour ==  time.Hour
+                && x.Time.Minute == time.Minute
+                && x.Time.Second == time.Second);
             //if (time != obj.Time)
             //{
             //    return BadRequest();
@@ -145,7 +145,7 @@ namespace API.Controllers
         [HttpPost]
         public async Task<ActionResult<ParametersMeasure>> PostParametersMeasure(ParametersMeasure parametersMeasure)
         {
-            _context.ParametersMeasure.Add(parametersMeasure);
+            _context.ParametersMeasures.Add(parametersMeasure);
             await _context.SaveChangesAsync();
 
             return CreatedAtAction("GetParametersMeasure", new { id = parametersMeasure.Id }, parametersMeasure);
@@ -155,13 +155,13 @@ namespace API.Controllers
         [HttpDelete("{id}")]
         public async Task<IActionResult> DeleteParametersMeasure(int id)
         {
-            var parametersMeasure = await _context.ParametersMeasure.FindAsync(id);
+            var parametersMeasure = await _context.ParametersMeasures.FindAsync(id);
             if (parametersMeasure == null)
             {
                 return NotFound();
             }
 
-            _context.ParametersMeasure.Remove(parametersMeasure);
+            _context.ParametersMeasures.Remove(parametersMeasure);
             await _context.SaveChangesAsync();
 
             return NoContent();
@@ -169,7 +169,7 @@ namespace API.Controllers
 
         private bool ParametersMeasureExists(int id)
         {
-            return _context.ParametersMeasure.Any(e => e.Id == id);
+            return _context.ParametersMeasures.Any(e => e.Id == id);
         }
     }
 }

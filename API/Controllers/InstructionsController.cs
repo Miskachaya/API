@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using API.Configurations;
 using API.Models;
+using System.Net;
 
 namespace API.Controllers
 {
@@ -23,14 +24,14 @@ namespace API.Controllers
 
         // GET: api/Instructions
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<Instructions>>> GetInstructions()
+        public async Task<ActionResult<IEnumerable<Instruction>>> GetInstructions()
         {
             return await _context.Instructions.ToListAsync();
         }
 
         // GET: api/Instructions/5
         [HttpGet("{id}")]
-        public async Task<ActionResult<Instructions>> GetInstructions(int id)
+        public async Task<ActionResult<Instruction>> GetInstructions(int id)
         {
             var instructions = await _context.Instructions.FindAsync(id);
 
@@ -45,9 +46,9 @@ namespace API.Controllers
         // PUT: api/Instructions/5
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPut("{id}")]
-        public async Task<IActionResult> PutInstructions(int id, Instructions instructions)
+        public async Task<IActionResult> PutInstructions(int id, Instruction instructions)
         {
-            if (id != instructions.InstructionID)
+            if (id != instructions.InstructionId)
             {
                 return BadRequest();
             }
@@ -76,12 +77,11 @@ namespace API.Controllers
         // POST: api/Instructions
         // To protect from overposting attacks, see https://go.microsoft.com/fwlink/?linkid=2123754
         [HttpPost]
-        public async Task<ActionResult<Instructions>> PostInstructions(Instructions instructions)
+        public async Task<ActionResult<Instruction>> PostInstructions(Instruction instructions)
         {
             _context.Instructions.Add(instructions);
             await _context.SaveChangesAsync();
-
-            return CreatedAtAction("GetInstructions", new { id = instructions.InstructionID }, instructions);
+            return CreatedAtAction("GetInstructions", new { id = instructions.InstructionId }, instructions);
         }
 
         // DELETE: api/Instructions/5
@@ -102,7 +102,7 @@ namespace API.Controllers
 
         private bool InstructionsExists(int id)
         {
-            return _context.Instructions.Any(e => e.InstructionID == id);
+            return _context.Instructions.Any(e => e.InstructionId == id);
         }
     }
 }

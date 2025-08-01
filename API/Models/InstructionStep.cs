@@ -1,14 +1,24 @@
-﻿namespace API.Models
+﻿using System;
+using System.Collections.Generic;
+using System.Text.Json.Serialization;
+
+namespace API.Models;
+
+public partial class InstructionStep
 {
-    public partial class InstructionStep
-    {
-        public int StepID { get; set; }
-        public int StepNumber { get; set; }
-        public int InstructionID { get; set; }
-        public DateTime Time { get; set; }
-        public int BlockID {  get; set; }
-        public virtual Instructions? Instructions { get; set; }
-        public virtual StateChange? StateChange { get; set; }
-        public virtual ParametersChange? ParametersChange { get; set; }
-    }
+    public int StepId { get; set; }
+
+    public int StepNumber { get; set; }
+
+    public int InstructionId { get; set; }
+
+    public string Time { get; set; } = null!;
+
+    public int BlockId { get; set; }
+    //[JsonIgnore]
+    public virtual Instruction? Instruction { get; set; } 
+
+    public virtual ICollection<ParametersChange>? ParametersChanges { get; set; } = new List<ParametersChange>();
+
+    public virtual ICollection<StateChange>? StateChanges { get; set; } = new List<StateChange>();
 }
