@@ -15,7 +15,9 @@ public partial class StandContext : DbContext
         : base(options)
     {
     }
-
+    public virtual DbSet<ParametersChange> ParametersChanges { get; set; }
+    public virtual DbSet<StateChange> StateChanges { get; set; }
+    public virtual DbSet<InstructionStep> InstructionSteps { get; set; }
     public virtual DbSet<MicrogridParametersChangeable> MicrogridParametersChangeables { get; set; }
 
     public virtual DbSet<MicrogridParametersMeasure> MicrogridParametersMeasures { get; set; }
