@@ -14,7 +14,7 @@ public partial class InstructionStep
 
     public string Time { get; set; } = null!;
 
-    public int BlockId { get; set; }
+    public string Block { get; set; } = null!;
     //[JsonIgnore]
     public virtual Instruction? Instruction { get; set; } 
 

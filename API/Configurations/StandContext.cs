@@ -61,9 +61,9 @@ public partial class StandContext : DbContext
             entity.Property(e => e.StepId)
                 //.ValueGeneratedNever()
                 .HasColumnName("StepID");
-            entity.Property(e => e.BlockId)
+            entity.Property(e => e.Block)
                 .HasColumnType("INT(10)")
-                .HasColumnName("BlockID");
+                .HasColumnName("Block");
             entity.Property(e => e.InstructionId)
                 .HasColumnType("INT(10)")
                 .HasColumnName("InstructionID");

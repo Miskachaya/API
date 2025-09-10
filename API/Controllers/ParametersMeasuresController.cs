@@ -3,6 +3,8 @@ using API.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using NuGet.Protocol;
+using System.Collections.Generic;
+using System.Linq.Expressions;
 
 namespace API.Controllers
 {
@@ -37,7 +39,7 @@ namespace API.Controllers
 
             return parametersMeasure;
         }
-        // GET: api/ParametersMeasures/цфlv
+        // GET: api/ParametersMeasures/lv
         [HttpGet("lv")]
         public async Task<ActionResult<List<ParametersMeasure>>> GetParametersMeasure()
         {
@@ -91,14 +93,15 @@ namespace API.Controllers
             
         //}
 
-        [HttpGet("{a}d{b}")]
-        public async Task<ActionResult<IEnumerable<ParametersMeasure>>> GetParametersMeasureDate(DateTime a, DateTime b)
+        [HttpGet("Retrospective{a}b{b}")]
+        public async Task<ActionResult<IEnumerable<ParametersMeasure>>> GetParametersMeasureRetrospectiveData(DateTime a, DateTime b)
         {
-            var BlockId = await _context.ParametersMeasures
+            var result = await _context.ParametersMeasures
                 .AsNoTracking()
                 .Where(x => x.Time > a && x.Time < b)
                 .ToListAsync();
-            return BlockId;
+
+            return result;
         }
 
         // PUT: api/ParametersMeasures/5
