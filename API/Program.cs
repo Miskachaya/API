@@ -11,6 +11,7 @@ namespace API
 
     public class Program
     {
+        [STAThread]
         public static void Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
@@ -38,10 +39,7 @@ namespace API
 
             app.UseAuthorization();
 
-
             app.MapControllers();
-
-                       // app.MapMicrogridParametersChangeableEndpoints();
 
             app.Run();
         }
